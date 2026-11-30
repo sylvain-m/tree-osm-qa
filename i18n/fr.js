@@ -791,14 +791,10 @@ window.DENDROSM_I18N = {
     "inat/howTo": field => `On the observation, the field “${field}” takes the link of the node.`,
     // TODO translate
     "issueOpts/inat_field_number": "iNaturalist observation linked with the node number only",
-    // TODO translate
-    "why/inat_field_number": "On iNaturalist, the field “OpenStreetMap (OSM)” of an observation contains only the number of this node, not its link (https://www.openstreetmap.org/node/…). The fix is made on the observation, not on OSM.",
-    // TODO translate
-    "issue/inat_field_number": (obs, id) => `iNaturalist observation ${obs}: the field “OpenStreetMap (OSM)” needs the link https://www.openstreetmap.org/node/${id}, not just ${id}`,
+    "why/inat_field_number": "Sur iNaturalist, le champ “OpenStreetMap (OSM)” d'une observation contient uniquement le numéro de son noeud, pas son lien (https://www.openstreetmap.org/node/…). La correction est à faire sur l'observation, pas sur OSM.",
+    "issue/inat_field_number": (obs, id) => `Observation iNaturalist ${obs}: le champ “OpenStreetMap (OSM)” nécessite le lien https://www.openstreetmap.org/node/${id}, pas juste ${id}`,
 
     // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
-    // TODO translate
-    "preparingAll": "preparing trees…",
-    // TODO translate
-    "inat/openAt": (osm, id) => `Open this spot in ${osm} or ${id}`,
+    "preparingAll": "préparation des arbres…",
+    "inat/openAt": (osm, id) => `Ouvrir ce point sur ${osm} ou ${id}`,
 };
