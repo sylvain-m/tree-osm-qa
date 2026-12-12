@@ -7,6 +7,8 @@
  "grayBg": "\"Grayscale background (B key)\"",
  "colorBg": "\"Colour background (B key)\"",
  "dice": "\"A random error (D key)\"",
+ "panelFold": "\"Collapse the panel\"",
+ "panelUnfold": "\"Expand the panel\"",
  "keysBtn": "\"Keyboard shortcuts (? key)\"",
  "keysTitle": "\"Keyboard shortcuts\"",
  "care/title": "\"Respect the trees you visit\"",

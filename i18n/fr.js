@@ -1277,21 +1277,27 @@ window.DENDROSM_I18N = {
     "hint/wdPhotoWhat/img": "image (P18)",
     "hint/wdPhotoWhat/win": "vue hivernale (P5252)",
     "hint/wdPhotoWhat/sph": "image panoramique (P4640)",
-    "hint/wdNoPhoto": (q, what, rest) => `Sur Wikidata, l'élément ${q} n'a pas de ${what}: ${rest}`,
-    "hint/wdPhotoFile": f => `La photo Commons ${f} pourrait être ajoutée ici.`,
-    "hint/wdPhotoCat": (c, n) => n > 1 ? `L'une des ${n} photos de la catégorie ${c} de Commons pourrait être ajoutée ici.` : `La photo de la catégorie ${c} de Commons pourrait être ajoutée ici.`,
-    "hint/wdPhotoUpload": (f, src) => `La photo ${src} ${f} a une licence acceptée par Commons : elle pourrait être téléchargée sur Commons puis ajoutée là-bas.`,
-    "hint/wdPhotoTaken": d => ` (pris sur ${d})`,
+    "hint/wdNoPhoto": (q, what, rest) => `Sur Wikidata, l'élément ${q} n'a pas de ${what} : ${rest}`,
+    "hint/wdPhotoFile": f => `la photo Commons ${f} pourrait y être ajoutée.`,
+    "hint/wdPhotoCat": (c, n) => n > 1 ? `l'une des ${n} photos de la catégorie ${c} de Commons pourrait y être ajoutée.` : `la photo de la catégorie ${c} de Commons pourrait y être ajoutée.`,
+    "hint/wdPhotoUpload": (f, src) => `la photo ${src} ${f} a une licence acceptée par Commons : elle pourrait être téléchargée sur Commons puis ajoutée à l'élément.`,
+    "hint/wdPhotoTaken": d => ` (prise le ${d})`,
     "gal/hd": size => `Charger la photo à 360° en haute définition${size ? ` (${size})` : ""}`,
     "gal/hdOn": "Photo haute définition",
 
     // ---- Added in English on 2026-12-11 by scripts/i18n_missing.py: replace the English text with the translation ----
     "issueOpts/wikidata_ended": "élément Wikidata avec une date de fin",
-    "why/wikidata_ended": "L'élement wikidata=* est un arbre et il a une date de dissolution (P576), fin (P582) ou mort (P570), même si “valeur inconnue”. Ne convient pas aux souches (natural=tree_stump).",
-    "issue/wikidata_ended": (q, y) => `wikidata=${q}: sur Wikidata, l'élément a une date de fin (${y || "unknown"})`,
+    "why/wikidata_ended": "L'élément wikidata=* est un arbre et il a une date de dissolution (P576), fin (P582) ou mort (P570), même si “valeur inconnue”. Ne convient pas aux souches (natural=tree_stump).",
+    "issue/wikidata_ended": (q, y) => `wikidata=${q}: sur Wikidata, l'élément a une date de fin (${y || "inconnue"})`,
 
     // ---- Added in English on 2026-12-12 by scripts/i18n_missing.py: replace the English text with the translation ----
     "issueOpts/near_point": "À moins de 30 cm d'un autre arbre",
     "why/near_point": "Deux nœuds natural=tree à moins de 30 cm de distance, mais pas au même point. Les paires déjà signalées pour des troncs qui se chevauchent ne sont pas rapportées, ni les paires dont les deux troncs sont mesurés (circonférence ou diamètre) avec différentes valeurs. S'il s'agit du même arbre cartographié deux fois, ne conservez qu'un seul nœud ; s'il s'agit des troncs d'un seul arbre, conservez-en un seul, un nœud avec multi_stemmed=*.",
     "issue/near_point": (id, d) => `${d} du nœud ${id}`,
+
+    // ---- Added in English on 2026-12-12 by scripts/i18n_missing.py: replace the English text with the translation ----
+    // TODO translate
+    "panelFold": "Collapse the panel",
+    // TODO translate
+    "panelUnfold": "Expand the panel",
 };

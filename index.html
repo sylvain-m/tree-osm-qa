@@ -24,6 +24,8 @@
   .dice svg rect{stroke:#333;stroke-width:1.8;fill:none}
   .dice svg circle{fill:#333}
   .dice[aria-busy="true"] svg{opacity:.4}
+  /* smartphone (stretto e touch, issue #142): niente dado, con il suo riquadro */
+  @media (max-width:600px) and (pointer:coarse){ .maplibregl-ctrl-group:has(>.dice){display:none} }
   /* pannello a sinistra: se con legenda e classifica aperte è più alto della finestra, scorre lui (non la pagina, che
      sotto la mappa mostrerebbe una zona bianca). Il margine interno di 6 px lascia vedere le ombre dei riquadri. */
   #side{position:absolute;top:4px;left:4px;z-index:2;display:flex;flex-direction:column;gap:8px;width:230px;padding:6px;
@@ -394,6 +396,18 @@
   body.world .maplibregl-popup{z-index:2000}   /* la scheda sopra le miniature */
   body.world #map{z-index:0}   /* le miniature (z-index fino a 999) restano sotto il pannello */
   #count{color:#555;margin-top:6px;font-size:12px}
+  /* smartphone (stretto e touch, issue #142): la freccia nella riga del titolo chiude il riquadro (body.pfold); chiuso
+     restano il titolo e una riga con regione e conteggio (#psum), che lo riapre. Si chiude da solo trascinando la mappa */
+  #pfold,#psum{display:none}
+  @media (max-width:600px) and (pointer:coarse){
+    #pfold{display:flex;padding:4px;margin:-4px -4px -4px 0;border:0;background:none;color:#666;cursor:pointer}
+    #pfold svg{transition:transform .15s}
+    body.pfold #pfold svg{transform:rotate(180deg)}
+    body.pfold #panel h1{margin-bottom:2px}
+    body.pfold #panel>:not(h1,#psum){display:none}
+    body.pfold #psum{display:block;width:100%;padding:0;border:0;background:none;font:12px system-ui,sans-serif;color:#555;
+      text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  }
   #count:empty{display:none}   /* senza regione scelta resta vuoto e non occupa spazio */
   .card{max-width:260px}
   /* i valori lunghi senza spazi (es. denotation=urbanécole_…) vanno a capo invece di uscire dalla scheda; le etichette no */
@@ -604,7 +618,9 @@
 <body>
 <div id="side">
 <div id="panel" class="box">
-  <h1><span><a id="home"><span data-i18n="title">DendrOSM</span></a><button type="button" id="crumb" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu">›<img alt=""><span class="car" aria-hidden="true">▼</span></button><div id="mode-menu" role="menu" hidden></div></span><span class="hdr"><span id="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><span class="cur"></span><span class="car" aria-hidden="true">▼</span></button><div id="lang-menu" role="menu" hidden><a href="#" role="menuitemradio" data-lang="it">Italiano</a><a href="#" role="menuitemradio" data-lang="en">English</a><a href="#" role="menuitemradio" data-lang="fr">Français</a><div id="units" hidden><hr><a href="#" role="menuitemradio" data-units="m">Metres (m)</a><a href="#" role="menuitemradio" data-units="ft">Feet (ft)</a></div></div></span><a id="gh" href="https://github.com/ivanbranco/tree-osm-qa" target="_blank" rel="noopener"><svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M5.5 3.5L1.5 8l4 4.5M12.5 3.5l4 4.5-4 4.5M10.5 2L7.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></h1>
+  <h1><span><a id="home"><span data-i18n="title">DendrOSM</span></a><button type="button" id="crumb" aria-haspopup="menu" aria-expanded="false" aria-controls="mode-menu">›<img alt=""><span class="car" aria-hidden="true">▼</span></button><div id="mode-menu" role="menu" hidden></div></span><span class="hdr"><span id="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"><span class="cur"></span><span class="car" aria-hidden="true">▼</span></button><div id="lang-menu" role="menu" hidden><a href="#" role="menuitemradio" data-lang="it">Italiano</a><a href="#" role="menuitemradio" data-lang="en">English</a><a href="#" role="menuitemradio" data-lang="fr">Français</a><div id="units" hidden><hr><a href="#" role="menuitemradio" data-units="m">Metres (m)</a><a href="#" role="menuitemradio" data-units="ft">Feet (ft)</a></div></div></span><a id="gh" href="https://github.com/ivanbranco/tree-osm-qa" target="_blank" rel="noopener"><svg width="16" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M5.5 3.5L1.5 8l4 4.5M12.5 3.5l4 4.5-4 4.5M10.5 2L7.5 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" id="pfold" aria-expanded="true" aria-controls="panel"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></h1>
+  <!-- smartphone, riquadro chiuso (#pfold): regione e conteggio in una riga; toccandola si riapre -->
+  <button type="button" id="psum"></button>
   <div id="subtitle" data-i18n="subtitle">Controllo qualità degli alberi di OpenStreetMap</div>
   <!-- il tasto con le quattro frecce verso gli angoli (c'è solo con una nazione o una regione aperta) torna alla vista di tutte le nazioni;
        non il globo, che è già il link alla mappa dei monumentali -->
@@ -871,7 +887,7 @@ const inatLast = () => { try { const s = localStorage.getItem("inatLast"); retur
 // LANGS_READY: le lingue con il link in alto, scelte dalla lingua del browser o dalla scelta salvata: italiano, inglese e
 // quelle con almeno LANG_MIN % di frasi tradotte, tranne LANGS_HIDDEN (es. in attesa di rilettura). Le altre si
 // vedono solo con #lang=fr nell'indirizzo, per chi traduce.
-const LANG_DONE = { fr: 74 };
+const LANG_DONE = { fr: 77 };
 const LANG_MIN = 70, LANGS_HIDDEN = [];
 const LANGS = ["it", "en", ...Object.keys(LANG_DONE)];
 const LANGS_READY = ["it", "en", ...Object.keys(LANG_DONE).filter(l => LANG_DONE[l] >= LANG_MIN && !LANGS_HIDDEN.includes(l))];
@@ -950,6 +966,7 @@ const I18N = {
     grayBg: "Sfondo in scala di grigi (tasto B)",
     colorBg: "Sfondo a colori (tasto B)",
     dice: "Un errore a caso (tasto D)",
+    panelFold: "Chiudi il riquadro", panelUnfold: "Apri il riquadro",
     keysBtn: "Scorciatoie da tastiera (tasto ?)", keysTitle: "Scorciatoie da tastiera",
     // finestra «Rispetta gli alberi» della mappa dei monumentali, solo alla prima visita (openCare)
     care: { title: "Rispetta gli alberi che visiti", intro: "Molti alberi monumentali sono vecchi e più fragili di quanto sembrano. Qualche attenzione aiuta a conservarli:",
@@ -1942,6 +1959,7 @@ const I18N = {
     grayBg: "Grayscale background (B key)",
     colorBg: "Colour background (B key)",
     dice: "A random error (D key)",
+    panelFold: "Collapse the panel", panelUnfold: "Expand the panel",
     keysBtn: "Keyboard shortcuts (? key)", keysTitle: "Keyboard shortcuts",
     care: { title: "Respect the trees you visit", intro: "Many monumental trees are old and more fragile than they look. A few simple steps help to preserve them:",
       items: ["Do not climb the trunk or sit in the hollows, even for a photo",
@@ -3629,6 +3647,30 @@ diceBtn.type = "button"; diceBtn.className = "gray-bg dice"; diceBtn.title = L.d
 diceBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>`
   + [[8.3, 8.3], [15.7, 8.3], [12, 12], [8.3, 15.7], [15.7, 15.7]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("") + `</svg>`;
 diceBtn.onclick = () => rollDice();
+// Smartphone (issue #142): riquadro principale che si chiude sul titolo (CSS di #pfold). La riga #psum ripete la
+// regione scelta (senza il numero di alberi tra parentesi) e il testo di #count, e segue i loro cambiamenti
+{
+  const PHONE = matchMedia("(max-width:600px) and (pointer:coarse)");
+  const fold = document.getElementById("pfold"), sum = document.getElementById("psum");
+  const count = document.getElementById("count"), region = document.getElementById("region");
+  const setFold = on => {
+    document.body.classList.toggle("pfold", on);
+    fold.setAttribute("aria-expanded", String(!on));
+    fold.title = on ? L.panelUnfold : L.panelFold; fold.setAttribute("aria-label", fold.title);
+  };
+  const fillSum = () => {
+    const opt = region.value && region.selectedOptions[0];
+    const name = opt ? opt.textContent.replace(/\s*\([^)]*\)\s*$/, "") : "";
+    sum.textContent = [name, count.textContent].filter(Boolean).join(" · ");
+  };
+  setFold(false);
+  fold.onclick = () => setFold(!document.body.classList.contains("pfold"));
+  sum.onclick = () => setFold(false);
+  new MutationObserver(fillSum).observe(count, { childList: true, characterData: true, subtree: true });
+  region.addEventListener("change", fillSum);
+  // trascinando la mappa il riquadro si chiude da solo (solo sugli smartphone)
+  map.on("dragstart", () => { if (PHONE.matches) setFold(true); });
+}
 if (!WORLD && !INAT_SP) {   // niente dado neanche sulla mappa delle osservazioni di iNaturalist: non riguarda gli errori
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "d" || e.ctrlKey || e.metaKey || e.altKey) return;
