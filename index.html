@@ -7944,6 +7944,25 @@ const IMPERIAL = LANG === "en" && (storedUnits() ? storedUnits() === "ft" : IMP_
       location.reload();
     };
   }); }
+// Scala della mappa (issue #140), sempre visibile come su openstreetmap.org, nell'angolo in basso a sinistra. Qui e non
+// vicino a + e − perché segue IMPERIAL (ft/mi con «ft», altrimenti m/km). Quando #side arriva fin quasi in fondo (un tab
+// aperto, schermi bassi) coprirebbe la scala: allora l'angolo in basso a sinistra si sposta subito a destra del pannello
+map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: IMPERIAL ? "imperial" : "metric" }), "bottom-left");
+{ const side = document.getElementById("side"), corner = map.getContainer().querySelector(".maplibregl-ctrl-bottom-left");
+  const place = () => { const mr = map.getContainer().getBoundingClientRect(), sr = side.getBoundingClientRect();
+    // 34 px: altezza della scala con il suo margine, e un po' d'aria sopra
+    const free = !sr.height || sr.bottom <= mr.bottom - 34;
+    corner.style.left = free ? "" : Math.round(sr.right - mr.left) + "px";
+    // schermi stretti: spostata, la scala può finire sotto l'attribuzione (in basso a destra); allora sale sopra di lei
+    const at = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+    corner.style.bottom = "";
+    if (!free && at) { const cr = corner.getBoundingClientRect(), ar = at.getBoundingClientRect();
+      if (ar.height && cr.right > ar.left) corner.style.bottom = Math.round(mr.bottom - ar.top) + "px"; } };
+  new ResizeObserver(place).observe(side);
+  { const at = map.getContainer().querySelector(".maplibregl-ctrl-attrib");   // si apre e si chiude in ⓘ
+    if (at) new ResizeObserver(place).observe(at); }
+  map.on("resize", place);
+  place(); }
 const IMP_ROWS = new Set(["height", "circumference", "diameter_crown"]);
 const fmtFtIn = m => { const t = Math.round(m / 0.0254), f = Math.floor(t / 12), i = t % 12;
   return f && i ? `${f} ft ${i} in` : f ? `${f} ft` : `${i} in`; };
