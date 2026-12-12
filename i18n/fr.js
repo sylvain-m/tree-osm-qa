@@ -699,36 +699,21 @@ window.DENDROSM_I18N = {
     "hint/synonymSsp": (n, b, s) => `${n} is a synonym of ${s}: species=${b} + taxon:subspecies=${s}`,
 
     // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
-    // TODO translate
-    "keysBtn": "Keyboard shortcuts (? key)",
-    // TODO translate
-    "keysTitle": "Keyboard shortcuts",
-    // TODO translate
-    "keyZ": "With a card open: centres the map on the tree; pressed again, goes back to the view from before",
-    // TODO translate
-    "keyC": "With a card open: trunk comparison, if the tree has it",
-    // TODO translate
-    "keyB": "OpenStreetMap or grayscale background",
-    // TODO translate
-    "keyD": "The card of a random tree with errors",
-    // TODO translate
-    "keyJ": "With a region open, from zoom 17: passes to JOSM the fixes of the trees in view (up to 25)",
-    // TODO translate
-    "keyE": "Expert mode: rings the trees in view with a hint and no errors; J works from zoom 10 with up to 100 trees",
-    // TODO translate
-    "keyEnter": "On a row of the legend or of the records, on ♂ / ♀ and on the photos: opens or highlights it",
-    // TODO translate
-    "keyEsc": "Closes a pop-up or a window",
-    // TODO translate
-    "keyMove": "Moves the map and zooms in and out",
-    // TODO translate
-    "keyNote": "The keys do nothing while typing in a field.",
-    // TODO translate
-    "issueOpts/lang_name_caps": "Name in a language in all caps",
-    // TODO translate
-    "why/lang_name_caps": "Common names follow the capitalisation of the language, usually only the initial.",
-    // TODO translate
-    "issue/lang_name_caps": kv => `${kv} is all in capital letters`,
+    "keysBtn": "Raccourcis clavier (? key)",
+    "keysTitle": "Raccourcis clavier",
+    "keyZ": "Avec un fiche ouverte : centre la carte sur l’arbre ; appuyer à nouveau permet de revenir à la vue précédente.",
+    "keyC": "Avec un fiche ouverte : comparaison du tronc, si l'arbre possède l'info",
+    "keyB": "OpenStreetMap ou fond en niveaux de gris",
+    "keyD": "La fiche aléatoire d'un arbre avec des erreurs",
+    "keyJ": "Avec une région ouverte, à partir du zoom 17 : transmet à JOSM les coordonnées des arbres visibles (jusqu'à 25),
+    "keyE": "Mode expert : encercle les arbres visibles avec un indice et sans erreur ; la touche J fonctionne à partir du zoom 10 avec jusqu’à 100 arbres.",
+    "keyEnter": "Sur une ligne de la légende ou des enregistrements, sur ♂ / ♀ et sur les photos : l'ouvre ou le met en évidence",
+    "keyEsc": "Ferme une fiche ou une fenêtre",
+    "keyMove": "Permet de déplacer la carte et de zoomer.",
+    "keyNote": "Les touches ne font rien pendant la saisie dans un champ.",
+    "issueOpts/lang_name_caps": "Nom dans une langue en majuscules",
+    "why/lang_name_caps": "Les noms communs suivent la règle de la majuscule dans la langue, généralement seulement l'initiale.",
+    "issue/lang_name_caps": kv => `${kv} tout est en lettres majuscules`,
 
     // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
     // TODO translate
