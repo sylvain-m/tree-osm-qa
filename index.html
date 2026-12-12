@@ -26,6 +26,8 @@
   .dice[aria-busy="true"] svg{opacity:.4}
   /* smartphone (stretto e touch, issue #142): niente dado, con il suo riquadro */
   @media (max-width:600px) and (pointer:coarse){ .maplibregl-ctrl-group:has(>.dice){display:none} }
+  /* smartphone: menu e campi di testo almeno a 16 px, altrimenti Safari su iPhone ingrandisce la pagina quando li si tocca */
+  @media (max-width:600px) and (pointer:coarse){ select,textarea,input:not([type=checkbox],[type=radio]){font-size:16px} }
   /* pannello a sinistra: se con legenda e classifica aperte è più alto della finestra, scorre lui (non la pagina, che
      sotto la mappa mostrerebbe una zona bianca). Il margine interno di 6 px lascia vedere le ombre dei riquadri. */
   #side{position:absolute;top:4px;left:4px;z-index:2;display:flex;flex-direction:column;gap:8px;width:230px;padding:6px;
@@ -74,6 +76,18 @@
   @media (max-width:600px){
     body:has(.maplibregl-popup) #side,body:has(.maplibregl-popup) .maplibregl-ctrl-top-right,
     body:has(.maplibregl-popup) .maplibregl-ctrl-bottom-left{display:none}
+  }
+  /* smartphone (stretto e touch, issue #142): il fumetto diventa una scheda in basso, larga quanto lo schermo e alta al
+     massimo metà (oltre scorre dentro). La posizione la dà MapLibre nello stile del fumetto: qui la si scavalca. L'attribuzione
+     sale sopra la scheda (--sheet, altezza della scheda, dallo script dopo maplibregl.Popup.prototype.addTo) */
+  @media (max-width:600px) and (pointer:coarse){
+    .maplibregl-popup{position:fixed!important;transform:none!important;left:0!important;right:0!important;bottom:0!important;
+      top:auto!important;max-width:none!important;z-index:50;flex-direction:column!important;align-items:stretch!important}
+    .maplibregl-popup-tip{display:none}
+    .maplibregl-popup-content{max-height:50vh;overflow-y:auto;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px #0003;padding:14px 14px 16px}
+    .maplibregl-popup-close-button{font-size:22px;width:40px;height:40px}
+    .maplibregl-popup .card{max-width:none}
+    body:has(.maplibregl-popup) .maplibregl-ctrl-bottom-right{bottom:var(--sheet,0px)}
   }
   /* Legenda: chioma della voce «Latifoglia»; Classifica: ▲▼ delle posizioni; Andamenti: linea; Completezza: anello a ¾;
      Alberi da record: trofeo; Feed: fumetto con righe (non il logo di Mastodon, che nel titolo apre il profilo) */
@@ -3671,6 +3685,39 @@ diceBtn.onclick = () => rollDice();
   // trascinando la mappa il riquadro si chiude da solo (solo sugli smartphone)
   map.on("dragstart", () => { if (PHONE.matches) setFold(true); });
 }
+// Smartphone (issue #142): scheda in basso (CSS di .maplibregl-popup). Aprendo un fumetto, se il suo punto finisce sotto
+// la scheda o quasi, la mappa lo porta al centro della parte che resta visibile. --sheet segue l'altezza della scheda
+// (contenuto che cambia, foto che si caricano) per tenere l'attribuzione sopra. Vale per tutti i fumetti (addTo di
+// maplibregl.Popup), non solo per le schede degli alberi
+{
+  const PHONE = matchMedia("(max-width:600px) and (pointer:coarse)");
+  // il punto del fumetto al centro della mappa che resta visibile, se è sotto la scheda o a meno di 40 px dal suo bordo
+  const reveal = pop => {
+    const el = pop.getElement(), h = el.offsetHeight, ll = pop.getLngLat();
+    if (map.project(ll).y > map.getContainer().clientHeight - h - 40) map.easeTo({ center: ll, offset: [0, -h / 2], duration: 300 });
+  };
+  let cur = null;
+  // anche quando la scheda cresce dopo l'apertura (foto caricata): il punto può finire sotto
+  const sheetSize = new ResizeObserver(() => {
+    if (!cur?.getElement()) return;
+    document.body.style.setProperty("--sheet", cur.getElement().offsetHeight + "px");
+    reveal(cur);
+  });
+  const addTo = maplibregl.Popup.prototype.addTo;
+  maplibregl.Popup.prototype.addTo = function (m) {
+    const r = addTo.call(this, m), el = this.getElement();
+    if (!PHONE.matches || !el) return r;
+    if (cur?.getElement()) sheetSize.unobserve(cur.getElement());
+    cur = this;
+    sheetSize.observe(el);
+    this.once("close", () => {
+      sheetSize.unobserve(el);
+      if (cur === this) { cur = null; document.body.style.removeProperty("--sheet"); }
+    });
+    reveal(this);
+    return r;
+  };
+}
 if (!WORLD && !INAT_SP) {   // niente dado neanche sulla mappa delle osservazioni di iNaturalist: non riguarda gli errori
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "d" || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -5581,7 +5628,8 @@ map.on("load", async () => {
     openCard(p, pos);
     const popup = cardPopup, el = popup.getElement();
     const center = () => {
-      if (cardPopup !== popup) return;
+      // sugli smartphone la scheda sta in basso e la mappa la sposta lo script dopo maplibregl.Popup.prototype.addTo
+      if (cardPopup !== popup || matchMedia("(max-width:600px) and (pointer:coarse)").matches) return;
       const H = map.getContainer().clientHeight, h = el.offsetHeight, M = 10, R = 8;   // margine; R: mezzo cerchio dell'albero
       const y = h + R + 2 * M > H ? M + h : H / 2 + (h - R) / 2;   // posizione dell'albero dall'alto della mappa
       map.easeTo({ center: pos, zoom: 19, offset: [0, y - H / 2], duration: 0 });
