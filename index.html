@@ -30,7 +30,8 @@
     max-height:calc(100% - 20px);box-sizing:content-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   #side>*{flex:none}
   .box{background:#fff;padding:10px 12px;border-radius:6px;box-shadow:0 1px 6px #0004}
-  /* schede richiudibili (legenda, classifica, andamento, completezza): quelle chiuse stanno su due colonne uguali,
+  /* schede richiudibili (legenda, classifica, andamento, completezza…; con una aperta nel tool QA, le schede a icone
+     più sotto): quelle chiuse stanno su due colonne uguali,
      così hanno tutte la stessa larghezza; quella aperta sotto, a tutta larghezza. La sposta in fondo "order", senza
      toccare l'ordine nella pagina: richiusa, torna al suo posto. Se le chiuse sono dispari, l'ultima è sola sulla sua
      riga e la occupa tutta. Il Feed no (l'icona di Mastodon resterebbe lontana dal titolo): se toccherebbe a lui, la
@@ -51,6 +52,39 @@
   #tabs>details[open]{order:2;grid-column:1/-1;padding:0 12px 10px}
   #tabs>details[open]>summary{font-size:14px;padding:10px 0 0;text-align:left;white-space:normal;border-radius:0}
   #tabs>details[open]>summary::before{content:"▾";display:inline-block;width:14px;color:#888}
+  /* Schede a icone: con una scheda aperta e almeno tre chiuse (tool QA; non nei monumentali, dove le due chiuse stanno
+     già in una riga, né in modalità iNat) le chiuse diventano icone in una sola riga, con al suo posto quella della
+     scheda aperta, evidenziata (#tab-open: la richiude); il nome al passaggio del mouse. Classi "icons" di #tabs e "ico"
+     delle schede, ordine e nomi da layTabs. Le due righe guadagnate lasciano libero l'angolo della scala (fitSideLists).
+     Icone su una griglia di 18 px, tratto 1,4 come quelle dei confronti: maschere (--ic) colorate dallo sfondo */
+  #tabs.icons{display:flex;flex-wrap:wrap;gap:6px}
+  #tabs.icons>details[open]{flex:0 0 100%}
+  #tabs.icons>details.ico{flex:1 1 0}
+  #tabs.icons>details.ico>summary{font-size:0;padding:6px 0}
+  #tabs.icons>details.ico>summary>*{display:none}
+  #tabs.icons>details.ico>summary::after,#tab-open::after{content:"";display:block;width:18px;height:18px;margin:0 auto;
+    background:#444;-webkit-mask:var(--ic) center/18px 18px no-repeat;mask:var(--ic) center/18px 18px no-repeat}
+  #tab-open{display:none;flex:1 1 0;padding:6px 0;border-radius:6px;background:#e2e2e2;cursor:pointer}
+  #tabs.icons>#tab-open:not([hidden]){display:block}
+  #tab-open:hover{background:#d6d6d6}
+  /* schermi stretti (smartphone, issue #142): con un fumetto aperto (scheda dell'albero, osservazione iNat, richiesta
+     di una regione…) spariscono pannello, pulsanti a destra e scala; resta solo l'attribuzione. Chiuso il fumetto tornano */
+  @media (max-width:600px){
+    body:has(.maplibregl-popup) #side,body:has(.maplibregl-popup) .maplibregl-ctrl-top-right,
+    body:has(.maplibregl-popup) .maplibregl-ctrl-bottom-left{display:none}
+  }
+  /* Legenda: chioma della voce «Latifoglia»; Classifica: ▲▼ delle posizioni; Andamenti: linea; Completezza: anello a ¾;
+     Alberi da record: trofeo; Feed: fumetto con righe (non il logo di Mastodon, che nel titolo apre il profilo) */
+  #legend-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><polygon points='19.0,11.0 19.3,10.1 19.4,9.1 19.1,8.2 18.5,7.4 17.8,6.8 16.9,6.3 16.3,5.7 16.0,4.7 15.5,3.9 14.7,3.3 13.8,2.9 12.9,2.8 11.9,3.1 11.0,3.5 10.2,3.5 9.2,3.2 8.2,3.1 7.3,3.3 6.4,3.7 5.8,4.5 5.4,5.4 5.1,6.3 4.6,7.0 3.8,7.5 3.1,8.2 2.6,9.1 2.5,10.0 2.6,11.0 3.1,11.9 3.7,12.7 3.9,13.5 3.8,14.5 3.9,15.5 4.3,16.4 4.9,17.1 5.8,17.5 6.8,17.8 7.8,17.7 8.5,18.1 9.2,18.8 10.1,19.3 11.0,19.6 12.0,19.5 12.9,19.2 13.6,18.5 14.2,17.7 15.0,17.4 16.0,17.3 16.9,16.9 17.7,16.4 18.3,15.6 18.5,14.6 18.5,13.6 18.3,12.7 18.5,11.8' transform='translate(-.3 -.5) scale(.85)' vector-effect='non-scaling-stroke'/></svg>")}
+  #rank-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><path d='M9 2.5L13.5 7.5H4.5ZM4.5 10.5H13.5L9 15.5Z'/></svg>")}
+  #chart-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><path d='M2 13l4-4.5 3 2.5 6.5-7'/></svg>")}
+  #comp-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><circle cx='9' cy='9' r='7' opacity='.4'/><path d='M9 2A7 7 0 1 1 2 9' stroke-width='2.24'/></svg>")}
+  #rec-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><path d='M5.5 2.5h7v4a3.5 3.5 0 0 1-7 0ZM5.5 4H3.5v1a2.5 2.5 0 0 0 2.4 2.5M12.5 4h2v1a2.5 2.5 0 0 1-2.4 2.5M9 10v5.5M5.5 15.5h7'/></svg>")}
+  #feed-box{--ic:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'><g transform='scale(1.125)'><path d='M9.5 13.6c-.7.3-1.5.4-2.5.4-3 0-5-1.5-5-5V4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 14 4v5.5a1.5 1.5 0 0 1-1.5 1.5H8.5' vector-effect='non-scaling-stroke'/><path d='M5 5.6h6M5 8.4h4' vector-effect='non-scaling-stroke'/></g></svg>")}
+  /* post nuovo su Mastodon (fd-new sul logo, che con le icone non si vede): lampeggia l'icona del Feed, come il logo */
+  #tabs.icons>#feed-box.ico:has(#feed-md.fd-new)>summary::after{background:#6364ff;animation:tab-new 1.2s step-end infinite}
+  @keyframes tab-new{50%{background:#444}}
+  @media (prefers-reduced-motion:reduce){#tabs.icons>#feed-box.ico:has(#feed-md.fd-new)>summary::after{animation:none}}
   /* scelta dell'ordine della classifica (numero di alberi con errori o percentuale) e, negli Andamenti, icona per
      passare dal grafico degli errori a quello degli alberi: fuori dal <summary> (un pulsante lì dentro non si usa bene
      con la tastiera), in alto a destra sulla riga del titolo; con la scheda chiusa il browser li nasconde da solo */
@@ -663,6 +697,9 @@
     <div id="feed-bar"></div>
     <div id="feed"></div>
   </details>
+  <!-- con le schede a icone: icona della scheda aperta, nella sua posizione; la richiude (layTabs). Senza icone è hidden,
+       così non conta nelle regole delle schede chiuse dispari -->
+  <span id="tab-open" role="button" tabindex="0" aria-expanded="true" hidden></span>
 </div>
 </div>
 <div id="map" class="wait"></div>
@@ -2871,6 +2908,7 @@ SIDE_BOXES.forEach(b => b.addEventListener("toggle", () => {
   if (b.id === "rec-box") onRecToggle();
   if (b.id === "inat-box") onInatToggle();
   if (b.id === "feed-box") onFeed();
+  layTabs();
   fitSideLists();
 }));
 // elenchi lunghi del pannello (legenda, classifica): alti quanto lo spazio che resta nella finestra, così scorre
@@ -2884,10 +2922,55 @@ function fitSideLists() {
     el.style.maxHeight = "none";
     const rest = side.scrollHeight - el.offsetHeight;          // tutto il pannello tranne l'elenco
     el.style.maxHeight = Math.max(120, innerHeight - 20 - rest) + "px";
+    // con le schede a icone il pannello ha due righe in meno: l'elenco si accorcia di quel che serve perché il pannello
+    // finisca sopra la scala in basso a sinistra (SCALE_ROOM), che così non si sposta a destra del pannello
+    if (TABS.classList.contains("icons")) {
+      const over = side.getBoundingClientRect().bottom - (document.getElementById("map").getBoundingClientRect().bottom - SCALE_ROOM);
+      if (over > 0) el.style.maxHeight = Math.max(120, parseFloat(el.style.maxHeight) - Math.ceil(over)) + "px";
+    }
     el.scrollTop = top;
   }
 }
+// spazio per la scala della mappa in basso a sinistra: altezza della scala con il suo margine, e un po' d'aria sopra
+const SCALE_ROOM = 34;
+// Schede a icone (CSS di #tabs.icons): con una scheda aperta e almeno tre chiuse visibili, le chiuse diventano icone. Le
+// schede nascoste (hidden, o dal CSS nella mappa dei monumentali) non contano: lì e in modalità iNat resta il testo. Al
+// passaggio del mouse il nome da chiusa (L, chiave data-i18n del titolo), non quello del momento («Feed: tutto»,
+// «Andamento errori»). #tab-open è l'icona della scheda aperta, al suo posto nella riga, e la richiude
+const TABS = document.getElementById("tabs"), TAB_OPEN = document.getElementById("tab-open");
+const tabName = d => { const s = d.querySelector(":scope>summary"); return L[(s.dataset.i18n ? s : s.querySelector("[data-i18n]")).dataset.i18n]; };
+// schermi stretti (smartphone, issue #142): le icone anche senza nessuna scheda aperta, al posto dei bottoni con il nome
+const NARROW = matchMedia("(max-width:600px)");
+function layTabs() {
+  const kids = [...TABS.children];
+  const vis = SIDE_BOXES.filter(d => !d.hidden && getComputedStyle(d).display !== "none");
+  const open = vis.find(d => d.open), closed = vis.filter(d => !d.open);
+  const on = (!!open || NARROW.matches) && closed.length >= 3;
+  TABS.classList.toggle("icons", on);
+  const showOpen = on && !!open;
+  if (TAB_OPEN.hidden === showOpen) TAB_OPEN.hidden = !showOpen;
+  for (const d of SIDE_BOXES) {
+    const s = d.querySelector(":scope>summary"), ico = on && closed.includes(d);
+    d.classList.toggle("ico", ico);
+    d.style.order = on ? (d.open ? 1000 : kids.indexOf(d) * 2) : "";   // l'ordine della pagina; l'aperta in fondo
+    if (ico) { s.title = tabName(d); s.setAttribute("aria-label", s.title); }
+    else { s.removeAttribute("title"); s.removeAttribute("aria-label"); }
+  }
+  if (showOpen) {
+    TAB_OPEN.style.order = kids.indexOf(open) * 2;
+    TAB_OPEN.style.setProperty("--ic", getComputedStyle(open).getPropertyValue("--ic"));
+    TAB_OPEN.title = tabName(open); TAB_OPEN.setAttribute("aria-label", TAB_OPEN.title);
+  }
+}
+const closeTab = () => { const o = SIDE_BOXES.find(d => d.open); if (o) o.open = false; };
+TAB_OPEN.addEventListener("click", closeTab);
+TAB_OPEN.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeTab(); } });
+// una scheda che compare o sparisce (Andamenti con i dati della regione, Feed, modalità iNat) cambia quante sono le chiuse
+{ const mo = new MutationObserver(() => { layTabs(); fitSideLists(); });
+  SIDE_BOXES.forEach(b => mo.observe(b, { attributes: true, attributeFilter: ["hidden"] })); }
 addEventListener("resize", fitSideLists);
+NARROW.addEventListener("change", () => { layTabs(); fitSideLists(); });
+layTabs();
 // anche quando cambia l'altezza del riquadro in cima (regione caricata, pulsante "Tutte le nazioni", conteggi)
 new ResizeObserver(fitSideLists).observe(document.getElementById("panel"));
 // icone del globo nella legenda (mappe mondiali) e, nelle mappe mondiali, titolo della mappa al posto del sottotitolo
@@ -5597,8 +5680,9 @@ map.on("load", async () => {
     hintsOn = !hintsOn; document.body.classList.toggle("expert", hintsOn); updateHintMarks();
   });
   // anche i tronchi (singoli e multipli) aprono la scheda: da zoom 16 sono disegnati sopra la chioma
-  for (const id of [...CROWN_IDS, ...TIERS.map(t => "crown-palm" + t.suf), ...TIERS.map(t => "trunk" + t.suf), ...TIERS.map(t => "stem" + t.suf),
-    ...(WORLD ? TIERS.map(t => "size-dot" + t.suf) : []), "stumps", "crown-issues", "crown-issues-mid"]) {
+  const TREE_CLICK = [...CROWN_IDS, ...TIERS.map(t => "crown-palm" + t.suf), ...TIERS.map(t => "trunk" + t.suf), ...TIERS.map(t => "stem" + t.suf),
+    ...(WORLD ? TIERS.map(t => "size-dot" + t.suf) : []), "stumps", "crown-issues", "crown-issues-mid"];
+  for (const id of TREE_CLICK) {
     // il punto dell'albero si prende dai dati caricati (ALL), come per #node= dell'indirizzo (issue #86): la geometria
     // di e.features viene dalle tessere che MapLibre ricava dal GeoJSON, con le coordinate arrotondate alla griglia
     // della tessera (a zoom basso anche di qualche metro), e per le sagome (poligoni) è il punto del clic. Scheda, link
@@ -5606,14 +5690,38 @@ map.on("load", async () => {
     map.on("click", id, e => {
       // un candidato di Fotoshi è disegnato sopra: vale il suo riquadro
       if (fotoshiAt(e.point)) return;
-      const f = e.features[0], g = f.geometry, node = f.properties.id;
-      const pos = ALL.find(x => x.properties.id === node)?.geometry.coordinates
-        || (g.type === "Point" ? g.coordinates : [e.lngLat.lng, e.lngLat.lat]);
-      openCard(f.properties, pos);
+      openTree(e.features[0], e.lngLat);
     });
     map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
     map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
   }
+  function openTree(f, lngLat) {
+    const g = f.geometry, node = f.properties.id;
+    const pos = ALL.find(x => x.properties.id === node)?.geometry.coordinates
+      || (g.type === "Point" ? g.coordinates : [lngLat.lng, lngLat.lat]);
+    openCard(f.properties, pos);
+  }
+  // Schermi touch (issue #142): un dito copre 40–50 px, gli alberi a zoom 17 ne sono larghi 15. Un tocco che non cade su
+  // niente di cliccabile apre l'albero più vicino entro TAP_PX. «Niente di cliccabile»: né alberi né gli altri livelli
+  // che rispondono al clic (Fotoshi, iNaturalist, regioni e zone non coperte), che restano come sono
+  const TAP_PX = 20, TOUCH = matchMedia("(pointer:coarse)");
+  map.on("click", e => {
+    if (!TOUCH.matches) return;
+    const ids = map.getStyle().layers.map(l => l.id);
+    const treeIds = ids.filter(l => TREE_CLICK.includes(l));
+    const other = ids.filter(l => /^(fotoshi|inat-)/.test(l) || l === "regions-fill" || l === "uncovered-fill");
+    if (map.queryRenderedFeatures(e.point, { layers: [...treeIds, ...other] }).length) return;
+    const box = [[e.point.x - TAP_PX, e.point.y - TAP_PX], [e.point.x + TAP_PX, e.point.y + TAP_PX]];
+    let best = null, bestD = Infinity;
+    for (const f of map.queryRenderedFeatures(box, { layers: treeIds })) {
+      const c = ALL.find(x => x.properties.id === f.properties.id)?.geometry.coordinates
+        || (f.geometry.type === "Point" ? f.geometry.coordinates : null);
+      if (!c) continue;
+      const p = map.project(c), d = Math.hypot(p.x - e.point.x, p.y - e.point.y);
+      if (d < bestD) { best = f; bestD = d; }
+    }
+    if (best) openTree(best, e.lngLat);   // la sua forma entra nel riquadro del tocco: il più vicino come centro
+  });
 
   // Mappa dei monumentali, vista Foto (issue #131): sopra gli alberi con foto la miniatura della foto della scheda
   // (imageInfo, con le fonti che hanno una versione piccola prima delle altre), con il numero di foto in basso a destra
@@ -7946,12 +8054,12 @@ const IMPERIAL = LANG === "en" && (storedUnits() ? storedUnits() === "ft" : IMP_
   }); }
 // Scala della mappa (issue #140), sempre visibile come su openstreetmap.org, nell'angolo in basso a sinistra. Qui e non
 // vicino a + e − perché segue IMPERIAL (ft/mi con «ft», altrimenti m/km). Quando #side arriva fin quasi in fondo (un tab
-// aperto, schermi bassi) coprirebbe la scala: allora l'angolo in basso a sinistra si sposta subito a destra del pannello
+// aperto senza le schede a icone, schermi bassi) coprirebbe la scala: allora l'angolo in basso a sinistra si sposta
+// subito a destra del pannello. Con le schede a icone l'elenco aperto le lascia posto (fitSideLists)
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: IMPERIAL ? "imperial" : "metric" }), "bottom-left");
 { const side = document.getElementById("side"), corner = map.getContainer().querySelector(".maplibregl-ctrl-bottom-left");
   const place = () => { const mr = map.getContainer().getBoundingClientRect(), sr = side.getBoundingClientRect();
-    // 34 px: altezza della scala con il suo margine, e un po' d'aria sopra
-    const free = !sr.height || sr.bottom <= mr.bottom - 34;
+    const free = !sr.height || sr.bottom <= mr.bottom - SCALE_ROOM;
     corner.style.left = free ? "" : Math.round(sr.right - mr.left) + "px";
     // schermi stretti: spostata, la scala può finire sotto l'attribuzione (in basso a destra); allora sale sopra di lei
     const at = map.getContainer().querySelector(".maplibregl-ctrl-attrib");
