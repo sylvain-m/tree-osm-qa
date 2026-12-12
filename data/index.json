@@ -1000,13 +1000,13 @@
    "updated": "2026-12-12T03:23:51Z"
   },
   "provenza-alpi-costa-azzurra": {
-   "count": 186113,
+   "count": 186115,
    "errors": 1343,
    "name": "Provenza-Alpi-Costa Azzurra",
-   "osm_base": "2026-12-12T03:58:07Z",
-   "sha1": "eb49643ec58c3088d0ae54a45c740938dcf6ad87",
+   "osm_base": "2026-12-12T15:03:04Z",
+   "sha1": "89e4fa7a2200c3dd2ee35b61217e3426b2d27417",
    "tried": "2026-12-12",
-   "updated": "2026-12-12T04:00:13Z"
+   "updated": "2026-12-12T15:05:24Z"
   },
   "puglia": {
    "count": 53992,
