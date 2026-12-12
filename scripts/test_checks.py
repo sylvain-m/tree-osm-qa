@@ -14,16 +14,23 @@ dalle soglie, ma se una soglia cambia molto vanno riguardati.
 
 HINT_CASES prova i consigli di hint_props (hint_ms, hint_mf, hint_wg, hint_hx, hint_nl…); GROUP_ELEMENTS e feature_failures la lettura delle relazioni con ref:masaf
 (insiemi omogenei, issue #9) e i loro membri nelle feature. fotoshi_failures prova update_fotoshi_candidates.py con un
-elenco di Fotoshi finto (candidati già collegati da un albero OSM, foto e crediti), senza rete né file.
+elenco di Fotoshi finto (candidati già collegati da un albero OSM, foto e crediti), senza rete né file;
+fotoshi_metadata_failures la lettura di autore, licenza e giorno di scatto delle foto degli alberi OSM dallo stesso
+elenco (update_fotoshi_cache), con una risposta finta e la cache in una cartella temporanea.
 
 Quando si aggiunge o si cambia un check: aggiornare CASES. Un codice che checks() può segnalare e che nessun caso
 si aspetta fa fallire il test.
 """
+import contextlib
 import datetime
 import inspect
+import io
+import os
 import re
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_trees as ft   # noqa: E402
@@ -2344,39 +2351,53 @@ def fotoshi_failures():
     return failures
 
 
-
 def fotoshi_metadata_failures():
-    """Le date mancanti si recuperano con il token già usato dai candidati, senza cambiare i tag OSM."""
-    from tempfile import TemporaryDirectory
-    from unittest.mock import patch
-    import os
+    """Autore, licenza e giorno di scatto delle foto di Fotoshi degli alberi OSM (update_fotoshi_cache), da una risposta
+    finta dell'elenco di Fotoshi: una sola richiesta con le foto che non li hanno tutti in cache (Aaaa ha i crediti ma
+    non il giorno); il giorno ridotto ad AAAA-MM-GG anche con l'ora (Dddd), "" se manca (Bbbb) o non si legge (Eeee,
+    che senza autore tiene quello in cache); restano come prima le foto che l'elenco non ha (Cccc), quelle senza
+    licenza (Ffff) e le foto dell'elenco non chieste (Xxxx). Poi: una richiesta fallita lascia la cache com'è e chiede
+    solo le foto rimaste; senza la variabile e il segreto delle Action non si chiede niente."""
     failures = []
     old = {"author": "@autore", "license": "CC BY 4.0"}
-    metadata = {"photo_metadata": {
+    snapshot = {"version": 1, "license": "ODbL-1.0", "photo_metadata": {
         "PhotoAaaa111": {"author": "@autore", "license": "CC BY 4.0", "capture_date": "2020-11-25"},
         "PhotoBbbb222": {"author": "Photographer", "license": "CC BY 4.0", "capture_date": None},
-        "PhotoExtra99": {"author": "Other", "license": "CC BY 4.0", "capture_date": "2020-01-01"},
-    }, "osm_tree_photos": {"1234": "PhotoExtra99"}}
-    nodes = [{"tags": {"natural": "tree", "fotoshi:photo": pid}}
-             for pid in ("PhotoAaaa111", "PhotoBbbb222", "PhotoCccc333")]
-    with TemporaryDirectory() as tmp:
-        cache = {"PhotoAaaa111": dict(old), "PhotoCccc333": dict(old)}
+        "PhotoDddd444": {"author": "@altro", "license": "CC BY 4.0", "capture_date": "2021-06-30T08:15:00Z"},
+        "PhotoEeee555": {"author": None, "license": "CC BY 4.0", "capture_date": "sconosciuta"},
+        "PhotoFfff666": {"author": "@altro", "license": None, "capture_date": "2021-06-30"},
+        "PhotoXxxx999": {"author": "@altro", "license": "CC BY 4.0", "capture_date": "2020-01-01"}}}
+    photos = ["PhotoAaaa111", "PhotoBbbb222", "PhotoCccc333", "PhotoDddd444", "PhotoEeee555", "PhotoFfff666"]
+    nodes = [{"tags": {"natural": "tree", "fotoshi:photo": pid}} for pid in photos]
+    want = {"PhotoAaaa111": {**old, "c": "2020-11-25"},
+            "PhotoBbbb222": {"author": "Photographer", "license": "CC BY 4.0", "c": ""},
+            "PhotoCccc333": old,
+            "PhotoDddd444": {"author": "@altro", "license": "CC BY 4.0", "c": "2021-06-30"},
+            "PhotoEeee555": {**old, "c": ""}}
+    env = {"FOTOSHI_DENDROSM_URL": "https://api.fotoshi.com/v1/integrations/dendrosm/tree-candidates",
+           "FOTOSHI_DENDROSM_TOKEN": "solo-per-il-test"}
+    warned = []
+    with TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+        cache = {"PhotoAaaa111": dict(old), "PhotoCccc333": dict(old), "PhotoEeee555": dict(old)}
         with patch.object(ft, "FOTOSHI", cache), patch.object(ft, "FOTOSHI_FILE", Path(tmp) / "fotoshi.json"), \
-                patch.dict(os.environ, {"FOTOSHI_DENDROSM_URL": "https://api.fotoshi.com/v1/integrations/dendrosm/tree-candidates",
-                                        "FOTOSHI_DENDROSM_TOKEN": "test-only"}), \
-                patch.object(ft, "fetch_fotoshi_snapshot", return_value=metadata) as fetch:
+                patch.object(ft, "warn", warned.append), patch.dict(os.environ, env), \
+                patch.object(ft, "fetch_fotoshi_snapshot", return_value=snapshot) as fetch:
             ft.update_fotoshi_cache(nodes)
-            if fetch.call_count != 1 or fetch.call_args.args != (["PhotoAaaa111", "PhotoBbbb222", "PhotoCccc333"],):
-                failures.append("FALLITO: Fotoshi, richiesta unica delle foto già note")
-            want = {"PhotoAaaa111": {**old, "c": "2020-11-25"},
-                    "PhotoBbbb222": {"author": "Photographer", "license": "CC BY 4.0", "c": ""},
-                    "PhotoCccc333": old}
+            if fetch.call_count != 1 or fetch.call_args.args != (photos,):
+                failures.append(f"FALLITO: Fotoshi, una richiesta con le foto da leggere: {fetch.call_args_list}")
             if cache != want:
-                failures.append(f"FALLITO: Fotoshi, metadati in cache: {cache}")
+                failures.append(f"FALLITO: Fotoshi, cache\n  attesa:  {want}\n  uscita:  {cache}")
+            if not (Path(tmp) / "fotoshi.json").exists():
+                failures.append("FALLITO: Fotoshi, data/fotoshi.json non salvato")
             fetch.side_effect = RuntimeError("Unavailable")
             ft.update_fotoshi_cache(nodes)
-            if cache != want or fetch.call_args.args != (["PhotoCccc333"],):
-                failures.append("FALLITO: Fotoshi, una richiesta fallita deve conservare la cache")
+            if cache != want or fetch.call_args.args != (["PhotoCccc333", "PhotoFfff666"],) or not warned:
+                failures.append("FALLITO: Fotoshi, una richiesta fallita deve lasciare la cache com'è")
+            calls = fetch.call_count
+            with patch.dict(os.environ, {"FOTOSHI_DENDROSM_URL": "", "FOTOSHI_DENDROSM_TOKEN": ""}):
+                ft.update_fotoshi_cache(nodes)
+            if fetch.call_count != calls or cache != want:
+                failures.append("FALLITO: Fotoshi, senza variabile e segreto non si deve chiedere niente")
     return failures
 
 

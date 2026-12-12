@@ -9,6 +9,8 @@
   "acer saccharum": "acer-saccharum",
   "adansonia digitata": "adansonia-digitata",
   "aesculus hippocastanum": "aesculus-hippocastanum",
+  "aesculus × carnea": "aesculus-x-carnea",
+  "ailanthus altissima": "ailanthus-altissima",
   "alnus glutinosa": "alnus-glutinosa",
   "betula papyrifera": "betula-papyrifera",
   "betula pendula": "betula-pendula",
@@ -25,6 +27,7 @@
   "cornus florida": "cornus-florida",
   "corylus colurna": "corylus-colurna",
   "crataegus laevigata": "crataegus-laevigata",
+  "crataegus monogyna": "crataegus-monogyna",
   "cupressus sempervirens": "cupressus-sempervirens",
   "fagus grandifolia": "fagus-grandifolia",
   "fagus sylvatica": "fagus-sylvatica",
@@ -63,6 +66,7 @@
   "populus tremuloides": "populus-tremuloides",
   "prunus avium": "prunus-avium",
   "prunus cerasifera": "prunus-cerasifera",
+  "prunus domestica": "prunus-domestica",
   "prunus serrulata": "prunus-serrulata",
   "pseudotsuga menziesii": "pseudotsuga-menziesii",
   "punica granatum": "punica-granatum",
@@ -71,6 +75,7 @@
   "quercus alba": "quercus-alba",
   "quercus cerris": "quercus-cerris",
   "quercus ilex": "quercus-ilex",
+  "quercus petraea": "quercus-petraea",
   "quercus pubescens": "quercus-pubescens",
   "quercus robur": "quercus-robur",
   "quercus rubra": "quercus-rubra",
@@ -86,7 +91,8 @@
   "tilia platyphyllos": "tilia-platyphyllos",
   "tilia tomentosa": "tilia-tomentosa",
   "tilia × europaea": "tilia-x-europaea",
-  "ulmus davidiana": "ulmus-davidiana"
+  "ulmus davidiana": "ulmus-davidiana",
+  "ulmus minor": "ulmus-minor"
  },
  "list": [
   {
@@ -186,6 +192,31 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "Illustration_Aesculus_hippocastanum0_clean.jpg"
+  },
+  {
+   "name": "Aesculus × carnea",
+   "slug": "aesculus-x-carnea",
+   "it": "Ippocastano Rosso",
+   "en": "Red horse-chestnut",
+   "n": 7647,
+   "mon": 17,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Aesculus_×_carnea_Ozarow_Maz_2.jpg"
+  },
+  {
+   "name": "Ailanthus altissima",
+   "slug": "ailanthus-altissima",
+   "it": "Ailanto",
+   "en": "Tree-of-Heaven",
+   "syn": [
+    "Ailanthus glandulosa"
+   ],
+   "n": 4727,
+   "mon": 12,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Götterbaum_(Ailanthus_altissima).jpg"
   },
   {
    "name": "Alnus glutinosa",
@@ -362,6 +393,17 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "Crataegus_laevigata-flowers.jpg"
+  },
+  {
+   "name": "Crataegus monogyna",
+   "slug": "crataegus-monogyna",
+   "it": "Biancospino",
+   "en": "Hawthorn",
+   "n": 3890,
+   "mon": 58,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Hawthorn_fruit.JPG"
   },
   {
    "name": "Cupressus sempervirens",
@@ -789,6 +831,17 @@
    "img": "Wildpflaume_Althof-2.jpg"
   },
   {
+   "name": "Prunus domestica",
+   "slug": "prunus-domestica",
+   "it": "Prugno",
+   "en": "Plum tree",
+   "n": 3798,
+   "mon": 0,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Fruits_Prunus_domestica.jpg"
+  },
+  {
    "name": "Prunus serrulata",
    "slug": "prunus-serrulata",
    "it": "Sakura",
@@ -870,6 +923,17 @@
    "lt": "broadleaved",
    "lc": "evergreen",
    "img": "Quercus_ilex_JPG1.jpg"
+  },
+  {
+   "name": "Quercus petraea",
+   "slug": "quercus-petraea",
+   "it": "Rovere",
+   "en": "Durmast oak",
+   "n": 2955,
+   "mon": 291,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Quercus_petraea_06.jpg"
   },
   {
    "name": "Quercus pubescens",
@@ -1052,6 +1116,20 @@
    "lt": "broadleaved",
    "lc": "deciduous",
    "img": "SHHG_Ulmus_davidiana.jpg"
+  },
+  {
+   "name": "Ulmus minor",
+   "slug": "ulmus-minor",
+   "it": "Olmo comune",
+   "en": "Small-leaved Elm",
+   "syn": [
+    "Ulmus carpinifolia"
+   ],
+   "n": 3600,
+   "mon": 131,
+   "lt": "broadleaved",
+   "lc": "deciduous",
+   "img": "Blismes_elm_2007.jpg"
   }
  ]
 }

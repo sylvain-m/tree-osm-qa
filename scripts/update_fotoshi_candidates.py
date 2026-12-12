@@ -4,7 +4,8 @@ Fotoshi pubblica un elenco con chiave (FOTOSHI_DENDROSM_URL, token nel segreto F
 «Update tree data»), già diviso per regione e senza gli alberi che hanno un albero OSM entro 15 m. Da qui si scrive
 data/fotoshi-candidates/<regione>.geojson.gz, il livello dei candidati nella mappa. Si tolgono i candidati che un
 albero OSM collega già (tag di Fotoshi in data/fotoshi-references/, scritti da fetch_trees.py a ogni aggiornamento
-di una regione) e si aggiungono la foto e il suo credito (autore e licenza, dalla cache di fetch_trees.py).
+di una regione) e si aggiungono la foto e il suo credito (autore e licenza, da photo_metadata dello stesso elenco,
+tenuti nella cache di fetch_trees.py). fetch_snapshot serve anche a fetch_trees.py, per le foto degli alberi OSM.
 Se qualcosa non va, il passo dell'Action fallisce e restano i file di prima.
 """
 import gzip
@@ -151,14 +152,16 @@ def encode(features):
 
 
 def fetch_snapshot(photo_ids=None):
-    """Lo stesso elenco autenticato; POST aggiunge i metadati delle foto già note su OSM."""
+    """L'elenco di Fotoshi (FOTOSHI_DENDROSM_URL, con il token). Con photo_ids (POST) ha anche photo_metadata: autore,
+    licenza e giorno di scatto di quelle foto, per fetch_trees.update_fotoshi_cache. ValueError oltre MAX_BYTES o se
+    non è un elenco della versione 1 con licenza ODbL."""
     endpoint = os.environ["FOTOSHI_DENDROSM_URL"]
     url = urlsplit(endpoint)
-    if (url.scheme != "https" or url.netloc != "api.fotoshi.com"
-            or url.path != "/v1/integrations/dendrosm/tree-candidates" or url.query or url.fragment):
-        raise ValueError("Expected the Fotoshi DendrOSM HTTPS endpoint")
+    if url.scheme != "https" or url.netloc != "api.fotoshi.com" or url.query or url.fragment:
+        raise ValueError("Expected a Fotoshi HTTPS API endpoint")
     headers = {"Authorization": f"Bearer {os.environ['FOTOSHI_DENDROSM_TOKEN']}",
                "User-Agent": "DendrOSM refresh (github.com/ivanbranco/tree-osm-qa)"}
+    # niente reindirizzamenti: il token va solo ad api.fotoshi.com
     kwargs = dict(headers=headers, timeout=(10, 60), stream=True, allow_redirects=False)
     request = (requests.get(endpoint, **kwargs) if photo_ids is None
                else requests.post(endpoint, json={"photo_ids": photo_ids}, **kwargs))
@@ -182,11 +185,15 @@ def main():
     slugs = set(json.loads((ROOT / "data" / "index.json").read_text(encoding="utf-8"))["regions"])
     new = {s for s in slugs if not (CANDIDATE_DIR / f"{s}.geojson.gz").exists()}
     outputs = prepare(snapshot, slugs, new)
-    # crediti delle foto: la stessa cache delle foto degli alberi OSM (data/fotoshi.json), letta da fetch_trees.py
-    # (importato qui e non in cima: fetch_trees.py importa questo file)
+    # crediti delle foto: da photo_metadata dello stesso elenco, nella cache delle foto degli alberi OSM
+    # (data/fotoshi.json, di fetch_trees.py: importato qui e non in cima perché fetch_trees.py importa questo file).
+    # Se l'elenco non li ha, i candidati si aggiornano lo stesso, con i crediti già in cache
     import fetch_trees as ft
     photos = {pid for features in outputs.values() for f in features if (pid := candidate_photo(f))}
-    ft.merge_fotoshi_metadata(snapshot, photos)
+    try:
+        ft.merge_fotoshi_metadata(snapshot, photos)
+    except ValueError as e:
+        ft.warn(f"Candidati Fotoshi: {e}, crediti delle foto dalla cache")
     add_photos(outputs, ft.FOTOSHI)
     for slug, features in outputs.items():
         data, target = encode(features), CANDIDATE_DIR / f"{slug}.geojson.gz"

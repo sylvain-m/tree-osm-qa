@@ -717,7 +717,8 @@ if (WORLD) document.body.classList.add("world");
 // È l'unico elenco: scripts/fetch_inat_todo.py lo legge da qui (JSON valido, tra «= {» e la riga «};»), e le schede
 // hanno la sezione «Su iNaturalist» se c'è data/inat/<scheda>.json. Tutte le specie con una scheda in species/ (dal
 // 7/12/2026). name e genus sono quelli di OSM, taxon quello di iNat anche se lì il nome è un altro (Cinnamomum camphora ->
-// Camphora officinarum, Hedlundia intermedia -> Scandosorbus intermedia); Quercus ilex è il complesso (comprende Q. rotundifolia).
+// Camphora officinarum, Hedlundia intermedia -> Scandosorbus intermedia); Quercus ilex è il complesso (comprende Q. rotundifolia);
+// Ulmus minor, Quercus petraea e Crataegus monogyna sono la specie, non il complesso (Ulmus minor comprenderebbe U. procera).
 const INAT_TAXA = {
   "ginkgo-biloba": { "name": "Ginkgo biloba", "genus": "Ginkgo", "taxon": 64350 },
   "magnolia-grandiflora": { "name": "Magnolia grandiflora", "genus": "Magnolia", "taxon": 83074 },
@@ -805,7 +806,13 @@ const INAT_TAXA = {
   "tilia-platyphyllos": { "name": "Tilia platyphyllos", "genus": "Tilia", "taxon": 169761 },
   "tilia-tomentosa": { "name": "Tilia tomentosa", "genus": "Tilia", "taxon": 143800 },
   "tilia-x-europaea": { "name": "Tilia × europaea", "genus": "Tilia", "taxon": 410499 },
-  "ulmus-davidiana": { "name": "Ulmus davidiana", "genus": "Ulmus", "taxon": 448047 }
+  "ulmus-davidiana": { "name": "Ulmus davidiana", "genus": "Ulmus", "taxon": 448047 },
+  "aesculus-x-carnea": { "name": "Aesculus × carnea", "genus": "Aesculus", "taxon": 478638 },
+  "ailanthus-altissima": { "name": "Ailanthus altissima", "genus": "Ailanthus", "taxon": 57278 },
+  "prunus-domestica": { "name": "Prunus domestica", "genus": "Prunus", "taxon": 63735 },
+  "ulmus-minor": { "name": "Ulmus minor", "genus": "Ulmus", "taxon": 79461 },
+  "quercus-petraea": { "name": "Quercus petraea", "genus": "Quercus", "taxon": 200942 },
+  "crataegus-monogyna": { "name": "Crataegus monogyna", "genus": "Crataegus", "taxon": 51147 }
 };
 const INAT_PAGE = new URLSearchParams(location.search).get("inat");
 // ?inat=all: le osservazioni di tutte le specie di INAT_TAXA insieme (INAT_SP.all; il nome lo dà L.inat.allName)

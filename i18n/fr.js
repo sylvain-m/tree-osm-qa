@@ -699,21 +699,21 @@ window.DENDROSM_I18N = {
     "hint/synonymSsp": (n, b, s) => `${n} is a synonym of ${s}: species=${b} + taxon:subspecies=${s}`,
 
     // ---- Added in English on 2026-11-29 by scripts/i18n_missing.py: replace the English text with the translation ----
-    "keysBtn": "Raccourcis clavier (? key)",
+    "keysBtn": "Raccourcis clavier (touche ?)",
     "keysTitle": "Raccourcis clavier",
-    "keyZ": "Avec un fiche ouverte : centre la carte sur l’arbre ; appuyer à nouveau permet de revenir à la vue précédente.",
-    "keyC": "Avec un fiche ouverte : comparaison du tronc, si l'arbre possède l'info",
+    "keyZ": "Avec une fiche ouverte : centre la carte sur l’arbre ; appuyer à nouveau permet de revenir à la vue précédente.",
+    "keyC": "Avec une fiche ouverte : comparaison du tronc, si l'arbre possède l'info",
     "keyB": "OpenStreetMap ou fond en niveaux de gris",
     "keyD": "La fiche aléatoire d'un arbre avec des erreurs",
-    "keyJ": "Avec une région ouverte, à partir du zoom 17 : transmet à JOSM les coordonnées des arbres visibles (jusqu'à 25),
+    "keyJ": "Avec une région ouverte, à partir du zoom 17 : transmet à JOSM les corrections des arbres visibles (jusqu'à 25)",
     "keyE": "Mode expert : encercle les arbres visibles avec un indice et sans erreur ; la touche J fonctionne à partir du zoom 10 avec jusqu’à 100 arbres.",
-    "keyEnter": "Sur une ligne de la légende ou des enregistrements, sur ♂ / ♀ et sur les photos : l'ouvre ou le met en évidence",
+    "keyEnter": "Sur une ligne de la légende ou des records, sur ♂ / ♀ et sur les photos : l'ouvre ou le met en évidence",
     "keyEsc": "Ferme une fiche ou une fenêtre",
     "keyMove": "Permet de déplacer la carte et de zoomer.",
     "keyNote": "Les touches ne font rien pendant la saisie dans un champ.",
     "issueOpts/lang_name_caps": "Nom dans une langue en majuscules",
     "why/lang_name_caps": "Les noms communs suivent la règle de la majuscule dans la langue, généralement seulement l'initiale.",
-    "issue/lang_name_caps": kv => `${kv} tout est en lettres majuscules`,
+    "issue/lang_name_caps": kv => `${kv} est entièrement en majuscules`,
 
     // ---- Added in English on 2026-11-30 by scripts/i18n_missing.py: replace the English text with the translation ----
     // TODO translate
