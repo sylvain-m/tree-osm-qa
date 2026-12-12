@@ -1274,40 +1274,24 @@ window.DENDROSM_I18N = {
     "lidar/ew": "est-ouest →",
 
     // ---- Added in English on 2026-12-11 by scripts/i18n_missing.py: replace the English text with the translation ----
-    // TODO translate
     "hint/wdPhotoWhat/img": "image (P18)",
-    // TODO translate
-    "hint/wdPhotoWhat/win": "winter view (P5252)",
-    // TODO translate
-    "hint/wdPhotoWhat/sph": "photosphere image (P4640)",
-    // TODO translate
-    "hint/wdNoPhoto": (q, what, rest) => `On Wikidata the item ${q} has no ${what}: ${rest}`,
-    // TODO translate
-    "hint/wdPhotoFile": f => `the Commons photo ${f} could be added there.`,
-    // TODO translate
-    "hint/wdPhotoCat": (c, n) => n > 1 ? `one of the ${n} photos in the Commons category ${c} could be added there.` : `the photo in the Commons category ${c} could be added there.`,
-    // TODO translate
-    "hint/wdPhotoUpload": (f, src) => `the ${src} photo ${f} has a licence that Commons accepts: it could be uploaded to Commons and then added there.`,
-    // TODO translate
-    "hint/wdPhotoTaken": d => ` (taken on ${d})`,
-    // TODO translate
-    "gal/hd": size => `Load the 360° photo in high definition${size ? ` (${size})` : ""}`,
-    // TODO translate
-    "gal/hdOn": "High-definition photo",
+    "hint/wdPhotoWhat/win": "vue hivernale (P5252)",
+    "hint/wdPhotoWhat/sph": "image panoramique (P4640)",
+    "hint/wdNoPhoto": (q, what, rest) => `Sur Wikidata, l'élément ${q} n'a pas de ${what}: ${rest}`,
+    "hint/wdPhotoFile": f => `La photo Commons ${f} pourrait être ajoutée ici.`,
+    "hint/wdPhotoCat": (c, n) => n > 1 ? `L'une des ${n} photos de la catégorie ${c} de Commons pourrait être ajoutée ici.` : `La photo de la catégorie ${c} de Commons pourrait être ajoutée ici.`,
+    "hint/wdPhotoUpload": (f, src) => `La photo ${src} ${f} a une licence acceptée par Commons : elle pourrait être téléchargée sur Commons puis ajoutée là-bas.`,
+    "hint/wdPhotoTaken": d => ` (pris sur ${d})`,
+    "gal/hd": size => `Charger la photo à 360° en haute définition${size ? ` (${size})` : ""}`,
+    "gal/hdOn": "Photo haute définition",
 
     // ---- Added in English on 2026-12-11 by scripts/i18n_missing.py: replace the English text with the translation ----
-    // TODO translate
-    "issueOpts/wikidata_ended": "wikidata item with an end date",
-    // TODO translate
-    "why/wikidata_ended": "The item of wikidata=* is a tree and on Wikidata it has a dissolution (P576), end (P582) or death (P570) date, even if “unknown value”. Not for stumps (natural=tree_stump).",
-    // TODO translate
-    "issue/wikidata_ended": (q, y) => `wikidata=${q}: on Wikidata the item has an end date (${y || "unknown"})`,
+    "issueOpts/wikidata_ended": "élément Wikidata avec une date de fin",
+    "why/wikidata_ended": "L'élement wikidata=* est un arbre et il a une date de dissolution (P576), fin (P582) ou mort (P570), même si “valeur inconnue”. Ne convient pas aux souches (natural=tree_stump).",
+    "issue/wikidata_ended": (q, y) => `wikidata=${q}: sur Wikidata, l'élément a une date de fin (${y || "unknown"})`,
 
     // ---- Added in English on 2026-12-12 by scripts/i18n_missing.py: replace the English text with the translation ----
-    // TODO translate
-    "issueOpts/near_point": "Less than 30 cm from another tree",
-    // TODO translate
-    "why/near_point": "Two natural=tree nodes less than 30 cm apart, but not at the same point. Pairs already reported for overlapping trunks are not reported, nor pairs with both trunks measured (from circumference or diameter) with different values. If they are the same tree mapped twice, keep only one node; if they are the trunks of a single tree, one node with multi_stemmed=*.",
-    // TODO translate
-    "issue/near_point": (id, d) => `${d} from node ${id}`,
+    "issueOpts/near_point": "À moins de 30 cm d'un autre arbre",
+    "why/near_point": "Deux nœuds natural=tree à moins de 30 cm de distance, mais pas au même point. Les paires déjà signalées pour des troncs qui se chevauchent ne sont pas rapportées, ni les paires dont les deux troncs sont mesurés (circonférence ou diamètre) avec différentes valeurs. S'il s'agit du même arbre cartographié deux fois, ne conservez qu'un seul nœud ; s'il s'agit des troncs d'un seul arbre, conservez-en un seul, un nœud avec multi_stemmed=*.",
+    "issue/near_point": (id, d) => `${d} du nœud ${id}`,
 };
