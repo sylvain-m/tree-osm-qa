@@ -87,6 +87,10 @@
     .maplibregl-popup-content{max-height:50vh;overflow-y:auto;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px #0003;padding:14px 14px 16px}
     .maplibregl-popup-close-button{font-size:22px;width:40px;height:40px}
     .maplibregl-popup .card{max-width:none}
+    /* menu «Modifica»: dentro la scheda, sotto il link, con voci alte quanto un dito */
+    .maplibregl-popup .osm-menu{display:block}
+    .maplibregl-popup .osm-menu div{position:static;margin-top:4px;box-shadow:none}
+    .maplibregl-popup .osm-menu div a{padding:9px 12px}
     body:has(.maplibregl-popup) .maplibregl-ctrl-bottom-right{bottom:var(--sheet,0px)}
   }
   /* Legenda: chioma della voce «Latifoglia»; Classifica: ▲▼ delle posizioni; Andamenti: linea; Completezza: anello a ¾;
@@ -3718,6 +3722,16 @@ diceBtn.onclick = () => rollDice();
     return r;
   };
 }
+// menu «Modifica» della scheda: aprendolo, se finisce oltre il bordo della scheda (che sullo smartphone scorre), la scheda
+// scorre fino a mostrarlo tutto. toggle non risale: lo si ascolta in cattura
+document.addEventListener("toggle", e => {
+  if (!e.target.matches?.(".osm-menu") || !e.target.open) return;
+  // non scrollIntoView: scorrerebbe anche i contenitori della mappa (overflow hidden) quando il fumetto esce dalla mappa
+  const menu = e.target.querySelector(":scope>div"), box = e.target.closest(".maplibregl-popup-content");
+  if (!menu || !box) return;
+  const over = menu.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + 12;
+  if (over > 0) box.scrollBy({ top: over, behavior: "smooth" });
+}, true);
 if (!WORLD && !INAT_SP) {   // niente dado neanche sulla mappa delle osservazioni di iNaturalist: non riguarda gli errori
   addEventListener("keydown", e => {
     if (e.key.toLowerCase() !== "d" || e.ctrlKey || e.metaKey || e.altKey) return;
